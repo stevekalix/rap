@@ -1,0 +1,20 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_DEPT_MANI alias department
+{
+  use create;
+  use update;
+  use delete;
+
+
+   use association _Employees { create; }
+}
+
+define behavior for ZC_EMP_MANI alias Employee
+{
+  use update;
+  use delete;
+
+  use association _Department;
+}

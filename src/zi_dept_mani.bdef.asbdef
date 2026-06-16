@@ -1,0 +1,29 @@
+managed implementation in class zbp_i_dept_mani unique;
+strict ( 2 );
+
+define behavior for ZI_DEPT_MANI alias Department
+persistent table zdept_mani
+lock master
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) Dept;
+
+  association _Employees { create; }
+}
+
+define behavior for ZI_EMP_MANI alias Employee
+persistent table zemp_mani
+lock dependent by _Department
+authorization dependent by _Department
+{
+  update;
+  delete;
+
+  field ( readonly : update ) EmpId, DeptId;
+
+  association _Department;
+}

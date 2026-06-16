@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Department',
+  typeNamePlural: 'Departments',
+  title: { value: 'Dept' },
+  description: { value: 'DeptName' }
+}
+
+annotate entity ZC_DEPT_MANI with
+{
+
+  @UI.facet: [
+    {
+      id: 'DeptInfo',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Department Information',
+      position: 10
+    },
+    {
+      id: 'EmpInfo',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Employees',
+      position: 20,
+      targetElement: '_Employees'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  Dept;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  DeptName;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  Role;
+
+}

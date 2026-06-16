@@ -1,0 +1,20 @@
+@Metadata.layer: #CORE
+
+annotate entity ZC_EMP_MANI with
+{
+  @UI.lineItem: [{ position: 10, label: 'Employee ID' }]
+  @UI.identification: [{ position: 10, label: 'Employee ID' }]
+  EmpId;
+
+  @UI.lineItem: [{ position: 20, label: 'Department ID' }]
+  @UI.identification: [{ position: 20, label: 'Department ID' }]
+  DeptId;
+
+  @UI.lineItem: [{ position: 30, label: 'First Name' }]
+  @UI.identification: [{ position: 30, label: 'First Name' }]
+  EmpfirstName;
+
+  @UI.lineItem: [{ position: 40, label: 'Last Name' }]
+  @UI.identification: [{ position: 40, label: 'Last Name' }]
+  EmplastName;
+}

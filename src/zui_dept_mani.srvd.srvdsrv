@@ -1,0 +1,5 @@
+@EndUserText.label: 'Services definition for dept'
+define service ZUI_DEPT_MANI {
+  expose ZC_DEPT_MANI as Department;
+  expose ZC_EMP_MANI  as Employee;
+}
